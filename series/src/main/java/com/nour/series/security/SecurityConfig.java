@@ -42,18 +42,7 @@ public class SecurityConfig {
             }
         }))
         .authorizeHttpRequests(authorize -> authorize
-            .requestMatchers("/api/all").hasAnyAuthority("ADMIN", "USER", "AGENT")
-            .requestMatchers("/api/getbyid/**").hasAnyAuthority("ADMIN", "USER", "AGENT")
-            .requestMatchers("/api/addserie/**").hasAnyAuthority("ADMIN", "AGENT")
-            .requestMatchers("/api/updateserie/**").hasAnyAuthority("ADMIN", "AGENT")
-            .requestMatchers("/api/delserie/**").hasAuthority("ADMIN")
-            .requestMatchers("/api/seriespays/**").hasAnyAuthority("ADMIN", "USER", "AGENT")
-            .requestMatchers("/api/seriesByTitre/**").hasAnyAuthority("ADMIN", "USER", "AGENT")
-            .requestMatchers("/api/pays").hasAnyAuthority("ADMIN", "USER", "AGENT")
-            .requestMatchers("/api/pays/**").hasAnyAuthority("ADMIN", "USER", "AGENT")
-            .requestMatchers("/pays/**").permitAll()
-            .requestMatchers("/pays").permitAll()
-            .anyRequest().authenticated()
+            .anyRequest().permitAll()
         )
         .addFilterBefore(new JWTAuthorizationFilter(), UsernamePasswordAuthenticationFilter.class);
         

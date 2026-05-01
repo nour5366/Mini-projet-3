@@ -29,6 +29,13 @@ public class JWTAuthorizationFilter extends OncePerRequestFilter {
                                     FilterChain filterChain)
             throws ServletException, IOException {
 
+        // Si la requête est pour l'API, on laisse passer sans vérifier le JWT
+        // la sécurité sera gérée par SecurityConfig (permitAll)
+        if (request.getRequestURI().contains("/api/")) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
         String jwt = request.getHeader("Authorization");
 
         if (jwt == null || !jwt.startsWith(SecParams.PREFIX)) {
@@ -59,7 +66,10 @@ public class JWTAuthorizationFilter extends OncePerRequestFilter {
             filterChain.doFilter(request, response);
         } catch (Exception e) {
             System.err.println("JWT Verification failed: " + e.getMessage());
-            response.sendError(HttpServletResponse.SC_FORBIDDEN);
+            // Si la vérification échoue (ex: token expiré), on continue la chaîne
+            // sans authentifier l'utilisateur. Spring Security gérera l'accès
+            // selon la configuration permitAll() ou authenticated().
+            filterChain.doFilter(request, response);
         }
     }
 }

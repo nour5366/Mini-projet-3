@@ -31,10 +31,12 @@ public class SecurityConfig {
                         cors.setAllowedMethods(java.util.Collections.singletonList("*"));
                         cors.setAllowedHeaders(java.util.Collections.singletonList("*"));
                         cors.setExposedHeaders(java.util.Collections.singletonList("Authorization"));
+                        cors.setAllowCredentials(true);
+                        cors.setMaxAge(3600L);
                         return cors;
                     }
                 }))
-                .authorizeHttpRequests(requests -> requests.requestMatchers("/login", "/error").permitAll()
+                .authorizeHttpRequests(requests -> requests.requestMatchers("/login", "/register/**", "/verifyEmail/**", "/error").permitAll()
                         .requestMatchers("/all").hasAuthority("ADMIN")
                         .anyRequest().authenticated())
                 .addFilterBefore(new JWTAuthenticationFilter(authMgr), UsernamePasswordAuthenticationFilter.class)

@@ -30,11 +30,11 @@ public class UsersMicroserviceApplication {
 
 		//ajouter les users
 		if (userService.findUserByUsername("admin") == null)
-			userService.saveUser(new User(null, "admin", "123", true, new java.util.ArrayList<>()));
+			userService.saveUser(new User(null, "admin", "123", true, "admin@gmail.com", new java.util.ArrayList<>()));
 		if (userService.findUserByUsername("nour") == null)
-			userService.saveUser(new User(null, "nour", "123", true, new java.util.ArrayList<>()));
+			userService.saveUser(new User(null, "nour", "123", true, "nour@gmail.com", new java.util.ArrayList<>()));
 		if (userService.findUserByUsername("yassine") == null)
-			userService.saveUser(new User(null, "yassine", "123", true, new java.util.ArrayList<>()));
+			userService.saveUser(new User(null, "yassine", "123", true, "yassine@gmail.com", new java.util.ArrayList<>()));
 
 		//ajouter les rôles aux users
 		User admin = userService.findUserByUsername("admin");

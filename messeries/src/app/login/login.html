@@ -3,7 +3,7 @@
 <div class="col-md-4">
 @if(err==1) {
 <div class="alert alert-danger" >
-<strong>login ou mot de passe erronés..</strong>
+<strong>{{message}}</strong>
 </div>
 }
 <form >
@@ -23,6 +23,7 @@ class="form-control"
 class="btn btn-lg btn-primary mt-3">Connexion</button>
 </div>
 </form>
+<p class="mt-2">Vous n'avez pas un compte? <a routerLink="/register" class="mb-4" >S'inscrire </a></p>
 </div>
 </div>
 </div>

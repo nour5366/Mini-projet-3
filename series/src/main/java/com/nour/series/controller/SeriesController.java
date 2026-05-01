@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.data.domain.Page;
 import com.nour.series.entites.Series;
 import com.nour.series.service.SeriesService;
+import com.nour.series.dto.SeriesDTO;
 
 import jakarta.validation.Valid;
 import org.springframework.validation.BindingResult;
@@ -66,7 +67,7 @@ public class SeriesController {
 		if (series.getCodeSerie() == null) 
 			isNew = true;
 
-		serieService.saveSeries(series);
+		serieService.saveSeries(serieService.convertEntityToDto(series));
 
 		if (isNew) 
 		{
@@ -97,7 +98,7 @@ public class SeriesController {
 			@RequestParam(name = "page", defaultValue = "0") int page,
 			@RequestParam(name = "size", defaultValue = "2") int size,
 			ModelMap modelMap) {
-		Series s = serieService.getSeries(id);
+		SeriesDTO s = serieService.getSeries(id);
 		modelMap.addAttribute("series", s);
 		modelMap.addAttribute("mode", "edit");
 		modelMap.addAttribute("pays", serieService.getAllPays());

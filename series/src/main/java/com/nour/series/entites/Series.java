@@ -6,6 +6,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import java.util.List;
 import org.springframework.format.annotation.DateTimeFormat;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -40,4 +42,9 @@ public class Series {
 
     @ManyToOne
     private Pays pays;
+
+    @OneToMany(mappedBy = "series", cascade = jakarta.persistence.CascadeType.ALL)
+    private List<Image> images;
+
+    private String imagePath;
 }

@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Series } from '../model/series.model';
+import { Image } from '../model/image.model';
 import { SeriesService } from '../services/series.service';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -21,12 +22,18 @@ export class SeriesComponent implements OnInit {
     this.chargerSeries();
   }
 
-chargerSeries() {
-  this.seriesService.listeSeries().subscribe(series => {
-    console.log(series);
-    this.series = series;
-  });
-}
+  chargerSeries() {
+    this.seriesService.listeSeries().subscribe(series => {
+      this.series = series;
+      this.series.forEach((s) => {
+        if (s.imagePath) {
+          s.imageStr = this.seriesService.apiURL + '/image/loadfromFS/' + s.codeSerie + '?ts=' + new Date().getTime();
+        } else if (s.images && s.images.length > 0) {
+          s.imageStr = 'data:' + s.images[0].type + ';base64,' + s.images[0].image;
+        }
+      });
+    });
+  }
 supprimerSerie(s: Series) {
   let conf = confirm('Etes-vous sûr ?');
   if (conf) {

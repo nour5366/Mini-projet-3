@@ -12,8 +12,8 @@ export class AuthService {
   token!: string;
 
   users: User[] = [
-    { "username": "admin", "password": "123", "roles": ['ADMIN'] },
-    { "username": "nour", "password": "123", "roles": ['USER'] }
+    { "username": "admin", "password": "123", "roles": ['ADMIN'], "email": "admin@admin.com", "enabled": true },
+    { "username": "nour", "password": "123", "roles": ['USER'], "email": "nour@nour.com", "enabled": true }
   ];
 
   public loggedUser!: string;
@@ -21,11 +21,29 @@ export class AuthService {
   public roles!: string[];
   private helper = new JwtHelperService();
 
+  public regitredUser : User = new User();
+
+  setRegistredUser(user : User){
+    this.regitredUser=user;
+  }
+
+  getRegistredUser(){
+    return this.regitredUser;
+  }
+
 
   constructor(private router: Router, private http: HttpClient) { }
 
   login(user: User) {
     return this.http.post<User>(this.apiURL + '/login', user, { observe: 'response' });
+  }
+
+  registerUser(user: User) {
+    return this.http.post<User>(this.apiURL + '/register', user, { observe: 'response' });
+  }
+
+  validateEmail(code: string) {
+    return this.http.get<User>(this.apiURL + '/verifyEmail/' + code);
   }
 
   saveToken(jwt:string){

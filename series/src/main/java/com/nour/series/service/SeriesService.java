@@ -4,35 +4,40 @@ import java.util.List;
 import org.springframework.data.domain.Page;
 import com.nour.series.entites.Pays;
 import com.nour.series.entites.Series;
+import com.nour.series.dto.SeriesDTO;
 
 public interface SeriesService {
-    Series saveSeries(Series s);
+    SeriesDTO saveSeries(SeriesDTO s);
 
-    Series updateSeries(Series s);
+    SeriesDTO updateSeries(SeriesDTO s);
 
     void deleteSeries(Series s);
 
     void deleteSeriesById(Long id);
 
-    Series getSeries(Long id);
+    SeriesDTO getSeries(Long id);
 
-    List<Series> getAllSeries();
+    List<SeriesDTO> getAllSeries();
+
+    SeriesDTO convertEntityToDto (Series series);
+
+    Series convertDtoToEntity(SeriesDTO seriesDto);
 
     Page<Series> getAllSeriesParPage(int page, int size);
 
-    List<Series> findByTitreSerie(String titre);
+    List<SeriesDTO> findByTitreSerie(String titre);
 
-    List<Series> findByTitreSerieContains(String titre);
+    List<SeriesDTO> findByTitreSerieContains(String titre);
 
-    List<Series> findByTitreSerieAndNombreEpisodes(String titre, Long nb);
+    List<SeriesDTO> findByTitreSerieAndNombreEpisodes(String titre, Long nb);
 
-    List<Series> findByPays(Pays pays);
+    List<SeriesDTO> findByPays(Pays pays);
 
-    List<Series> findByPaysCodePays(Long id);
+    List<SeriesDTO> findByPaysCodePays(Long id);
 
-    List<Series> findByOrderByTitreSerieAsc();
+    List<SeriesDTO> findByOrderByTitreSerieAsc();
 
-    List<Series> trierSeriesTitresEpisodes();
+    List<SeriesDTO> trierSeriesTitresEpisodes();
 
     List<Pays> getAllPays();
 }

@@ -1,7 +1,14 @@
 C:\gestion des Series\users-microservice\src\main\java\com\nour\users\entities\Role.java
 C:\gestion des Series\users-microservice\src\main\java\com\nour\users\entities\User.java
+C:\gestion des Series\users-microservice\src\main\java\com\nour\users\entities\VerificationToken.java
+C:\gestion des Series\users-microservice\src\main\java\com\nour\users\exceptions\EmailAlreadyExistsException.java
+C:\gestion des Series\users-microservice\src\main\java\com\nour\users\exceptions\ErrorDetails.java
+C:\gestion des Series\users-microservice\src\main\java\com\nour\users\exceptions\ExpiredTokenException.java
+C:\gestion des Series\users-microservice\src\main\java\com\nour\users\exceptions\GlobalExceptionHandler.java
+C:\gestion des Series\users-microservice\src\main\java\com\nour\users\exceptions\InvalidTokenException.java
 C:\gestion des Series\users-microservice\src\main\java\com\nour\users\repos\RoleRepository.java
 C:\gestion des Series\users-microservice\src\main\java\com\nour\users\repos\UserRepository.java
+C:\gestion des Series\users-microservice\src\main\java\com\nour\users\repos\VerificationTokenRepository.java
 C:\gestion des Series\users-microservice\src\main\java\com\nour\users\restControllers\UserRestController.java
 C:\gestion des Series\users-microservice\src\main\java\com\nour\users\security\JWTAuthenticationFilter.java
 C:\gestion des Series\users-microservice\src\main\java\com\nour\users\security\JWTAuthorizationFilter.java
@@ -9,6 +16,9 @@ C:\gestion des Series\users-microservice\src\main\java\com\nour\users\security\M
 C:\gestion des Series\users-microservice\src\main\java\com\nour\users\security\SecParams.java
 C:\gestion des Series\users-microservice\src\main\java\com\nour\users\security\SecurityBeansConfiguration.java
 C:\gestion des Series\users-microservice\src\main\java\com\nour\users\security\SecurityConfig.java
+C:\gestion des Series\users-microservice\src\main\java\com\nour\users\service\register\RegistationRequest.java
 C:\gestion des Series\users-microservice\src\main\java\com\nour\users\service\UserService.java
 C:\gestion des Series\users-microservice\src\main\java\com\nour\users\service\UserServiceImpl.java
 C:\gestion des Series\users-microservice\src\main\java\com\nour\users\UsersMicroserviceApplication.java
+C:\gestion des Series\users-microservice\src\main\java\com\nour\users\util\EmailSender.java
+C:\gestion des Series\users-microservice\src\main\java\com\nour\users\util\EmailService.java

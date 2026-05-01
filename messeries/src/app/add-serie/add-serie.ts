@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Series } from '../model/series.model';
+import { Image } from '../model/image.model';
 import { SeriesService } from '../services/series.service';
 import { Router } from '@angular/router';
 import { Pays } from '../model/pays.model';
@@ -18,6 +19,10 @@ export class AddSerieComponent implements OnInit {
   pays: Pays[] = [];
   newIdPays!: number;
 
+  uploadedImage!: File;
+
+  myImage: any;
+
   constructor(private seriesService: SeriesService, private router: Router) { }
 
   ngOnInit(): void {
@@ -28,16 +33,25 @@ export class AddSerieComponent implements OnInit {
       });
   }
 
+  onImageUpload(event: any) {
+    this.uploadedImage = event.target.files[0];
+    var reader = new FileReader();
+    reader.readAsDataURL(this.uploadedImage);
+    reader.onload = (_event) => { this.myImage = reader.result; }
+  }
+
   ajouterSerie() {
+    if (!this.uploadedImage) {
+      alert("Veuillez sélectionner une image !");
+      return;
+    }
     this.newSerie.pays = this.pays.find(p => p.codePays == this.newIdPays)!;
-    this.seriesService.ajouterSerie(this.newSerie).subscribe({
-      next: (serie) => {
-        console.log(serie);
-        this.router.navigate(['series']);
-      },
-      error: (err) => {
-        console.error("Erreur lors de l'ajout de la série:", err);
-      }
+    this.seriesService.ajouterSerie(this.newSerie).subscribe((serie) => {
+      this.seriesService
+        .uploadImageFS(this.uploadedImage, this.uploadedImage.name, serie.codeSerie)
+        .subscribe(() => {
+          this.router.navigate(['series']);
+        });
     });
   }
 }

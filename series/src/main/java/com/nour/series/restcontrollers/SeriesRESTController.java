@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.GetMapping;
 import com.nour.series.entites.Series;
 import com.nour.series.service.SeriesService;
+import com.nour.series.dto.SeriesDTO;
 
 @RestController
 @RequestMapping("/api")
@@ -21,23 +22,23 @@ public class SeriesRESTController {
     SeriesService seriesService;
 
     @RequestMapping(value="/all",method = RequestMethod.GET)
-    public List<Series> getAllSeries() {
+    public List<SeriesDTO> getAllSeries() {
         return seriesService.getAllSeries();
     }
 
     @RequestMapping(value = "/getbyid/{id}", method = RequestMethod.GET)
-    public Series getSeriesById(@PathVariable("id") Long id) {
+    public SeriesDTO getSeriesById(@PathVariable("id") Long id) {
         return seriesService.getSeries(id);
     }
 
     @RequestMapping(value="/addserie",method = RequestMethod.POST)
-    public Series createSeries(@RequestBody Series series) {
-        return seriesService.saveSeries(series);
+    public SeriesDTO createSeries(@RequestBody SeriesDTO seriesDTO) {
+        return seriesService.saveSeries(seriesDTO);
     }
 
     @RequestMapping(value="/updateserie",method = RequestMethod.PUT)
-    public Series updateSeries(@RequestBody Series series) {
-        return seriesService.updateSeries(series);
+    public SeriesDTO updateSeries(@RequestBody SeriesDTO seriesDTO) {
+        return seriesService.updateSeries(seriesDTO);
     }
 
     @RequestMapping(value = "/delserie/{id}", method = RequestMethod.DELETE)
@@ -46,12 +47,12 @@ public class SeriesRESTController {
     }
 
     @RequestMapping(value = "/seriespays/{idPays}", method = RequestMethod.GET)
-    public List<Series> getSeriesByPaysId(@PathVariable("idPays") Long idPays) {
+    public List<SeriesDTO> getSeriesByPaysId(@PathVariable("idPays") Long idPays) {
         return seriesService.findByPaysCodePays(idPays);
     }
 
     @RequestMapping(value="/seriesByTitre/{titre}",method = RequestMethod.GET)
-    public List<Series> findByTitreSerieContains(@PathVariable("titre") String titre) {
+    public List<SeriesDTO> findByTitreSerieContains(@PathVariable("titre") String titre) {
         return seriesService.findByTitreSerieContains(titre);
     }
 }

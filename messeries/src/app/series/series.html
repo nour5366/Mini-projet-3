@@ -11,6 +11,7 @@
             <th>Nombre d'Épisodes</th> 
             <th>Date Lancement</th> 
             <th>Pays</th>
+            <th>Image</th>
             @if(authService.isAdmin()) {
               <th>Actions</th>
             }
@@ -35,6 +36,9 @@
               @if (serie.pays) {
                 {{serie.pays.nomPays}}
               }
+            </td>
+            <td>
+              <img class="card-img-top img-responsive" [src]="serie.imageStr" style="height :50px;width:100px">
             </td>
             @if (authService.isAdmin()) {
               <td>
