@@ -1,30 +1,28 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { User } from '../model/user.model';
 import { AuthService } from '../services/auth';
 import { Router, RouterLink } from '@angular/router';
-import { FormBuilder, FormGroup, Validators, ReactiveFormsModule, FormsModule } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [FormsModule, ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, CommonModule],
   templateUrl: './register.html',
   styleUrl: './register.css',
 })
 export class RegisterComponent implements OnInit {
   public user = new User();
-  confirmPassword?: string;
   myForm!: FormGroup;
   err: string = '';
   loading: boolean = false;
 
-  constructor(
-    private formBuilder: FormBuilder,
-    private authService: AuthService,
-    private router: Router,
-    private toastr: ToastrService
-  ) {}
+  private formBuilder = inject(FormBuilder);
+  private authService = inject(AuthService);
+  private router = inject(Router);
+  private toastr = inject(ToastrService);
 
   ngOnInit(): void {
     this.myForm = this.formBuilder.group({
@@ -37,17 +35,24 @@ export class RegisterComponent implements OnInit {
 
   onRegister() {
     this.loading = true;
+    this.user.username = this.myForm.value.username;
+    this.user.email = this.myForm.value.email;
+    this.user.password = this.myForm.value.password;
+
     this.authService.registerUser(this.user).subscribe({
       next: (res) => {
         this.authService.setRegistredUser(this.user);
-        this.toastr.success('veillez confirmer votre email', 'Confirmation');
+        this.toastr.success('Veuillez confirmer votre email', 'Confirmation');
         this.loading = false;
         this.router.navigate(["/verifEmail"]); 
       },
       error: (err: any) => {
         if (err.status === 400) {
           this.err = err.error.message;
+        } else {
+          this.err = "Erreur de connexion au serveur";
         }
+        this.toastr.error(this.err, 'Erreur');
         this.loading = false;
       }
     });

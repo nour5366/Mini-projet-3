@@ -91,9 +91,12 @@ public class UserServiceImpl implements UserService {
 
         newUser.setPassword(bCryptPasswordEncoder.encode(request.getPassword()));
         newUser.setEnabled(false);
-        userRep.save(newUser);
+
         // ajouter à newUser le role par défaut USER
         Role r = roleRep.findByRole("USER");
+        if (r == null) {
+            r = roleRep.save(new Role(null, "USER"));
+        }
         List<Role> roles = new ArrayList<>();
         roles.add(r);
         newUser.setRoles(roles);
@@ -115,7 +118,6 @@ public class UserServiceImpl implements UserService {
     public void sendEmailUser(User u, String code) {
         String emailBody ="Bonjour "+ "<h1>"+u.getUsername() +"</h1>" +
         " Votre code de validation est "+"<h1>"+code+"</h1>";
-        System.out.println("CODE DE VALIDATION POUR " + u.getEmail() + " : " + code);
         emailSender.sendEmail(u.getEmail(), emailBody);
     }
 

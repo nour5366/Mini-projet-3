@@ -13,6 +13,7 @@
     <modules>
         <module>series</module>
         <module>users-microservice</module>
+        <module>oauth2-service</module>
     </modules>
 
 </project>

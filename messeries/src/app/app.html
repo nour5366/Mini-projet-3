@@ -17,32 +17,29 @@
             Séries
           </a>
           <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-            @if(authService.isAdmin()) {
-              <li><a class="dropdown-item" routerLink="/add-serie">Ajouter</a></li>
-            }
+            <li><a class="dropdown-item" routerLink="/add-serie" *kaHasRoles="['ADMIN']">Ajouter</a></li>
             <li><a class="dropdown-item" routerLink="/series">Lister</a></li>
             <li><a class="dropdown-item" routerLink="/rechercheParPays">Recherche Par Pays</a></li>
             <li><a class="dropdown-item" routerLink="/rechercheParTitre">Recherche Par Titre</a></li>
-            @if(authService.isAdmin()) {
-              <li><a class="dropdown-item" routerLink="/listePays">Gestion des Pays</a></li>
-            }
+            <li><a class="dropdown-item" routerLink="/listePays" *kaHasRoles="['ADMIN']">Gestion des Pays</a></li>
           </ul>
         </li>
       </ul>
       <ul class="navbar-nav ms-auto m-2">
+        <li class="nav-item">
+          <a routerLink="/profile" class="nav-link">My Profile</a>
+        </li>
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownUser"
             role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            {{authService.loggedUser}}
+            Connexion
           </a>
           <ul class="dropdown-menu" aria-labelledby="navbarDropdownUser">
-            @if(!authService.isloggedIn) {
-              <li><a class="dropdown-item" routerLink="/login">Login</a></li>
+            @if (!authenticated) {
+              <li><button class="dropdown-item" (click)="login()">Login</button></li>
+            } @else {
+              <li><button class="dropdown-item" (click)="logout()">Logout</button></li>
             }
-            @if(authService.isloggedIn) {
-              <li><a class="dropdown-item" (click)="onLogout()" style="cursor: pointer;">Logout</a></li>
-            }
-            <li><a class="dropdown-item" href="#">Profile</a></li>
           </ul>
         </li>
       </ul>

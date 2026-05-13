@@ -1,6 +1,4 @@
 import { Routes } from '@angular/router';
-import { serieGuard } from './serie-guard';
-import { adminGuard } from './admin-guard';
 import { SeriesComponent } from './series/series';
 import { AddSerieComponent } from './add-serie/add-serie';
 import { UpdateSerieComponent } from './update-serie/update-serie';
@@ -11,17 +9,21 @@ import { LoginComponent } from './login/login';
 import { ForbiddenComponent } from './forbidden/forbidden';
 import { RegisterComponent } from './register/register';
 import { VerifEmailComponent } from './verif-email/verif-email';
+import { UserProfileComponent } from './user-profile/user-profile.component';
+import { canActivateAuthRole } from './guards/auth-role.guard';
 
 export const routes: Routes = [
-  { path: 'series', component: SeriesComponent },
-  {path: "add-serie", component : AddSerieComponent, canActivate:[serieGuard]}, 
-  { path: 'updateSerie/:id', component: UpdateSerieComponent, canActivate: [serieGuard, adminGuard] },
-  { path: 'rechercheParPays', component: RechercheParPaysComponent, canActivate: [serieGuard] },
-  { path: 'rechercheParTitre', component: RechercheParTitreComponent, canActivate: [serieGuard] },
-  { path: 'listePays', component: ListePaysComponent, canActivate: [serieGuard, adminGuard] },
+  { path: 'series', component: SeriesComponent, canActivate: [canActivateAuthRole], data: { role: 'ADMIN' } },
+  { path: 'add-serie', component : AddSerieComponent, canActivate:[canActivateAuthRole], data: { role: 'ADMIN' } }, 
+  { path: 'updateSerie/:id', component: UpdateSerieComponent, canActivate: [canActivateAuthRole], data: { role: 'ADMIN' } },
+  { path: 'rechercheParPays', component: RechercheParPaysComponent },
+  { path: 'rechercheParTitre', component: RechercheParTitreComponent },
+  { path: 'listePays', component: ListePaysComponent, canActivate: [canActivateAuthRole], data: { role: 'ADMIN' } },
   { path: 'app-forbidden', component: ForbiddenComponent },
+  { path: 'forbidden', component: ForbiddenComponent },
   { path: '', redirectTo: 'series', pathMatch: 'full' },
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },
-  { path: 'verifEmail', component: VerifEmailComponent }
+  { path: 'verifEmail', component: VerifEmailComponent },
+  { path: 'profile', component: UserProfileComponent }
 ];

@@ -3,7 +3,6 @@ package com.nour.users.util;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
-
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
 import lombok.AllArgsConstructor;
@@ -11,10 +10,8 @@ import lombok.AllArgsConstructor;
 @AllArgsConstructor
 @Service
 public class EmailService implements EmailSender {
-
     private final JavaMailSender mailSender;
 
-    @Override
     @SuppressWarnings("null")
     public void sendEmail(String to, String email) {
         try {
@@ -25,8 +22,8 @@ public class EmailService implements EmailSender {
             helper.setSubject("Confirm your email");
             helper.setFrom("nourmahfoudh324@gmail.com");
             mailSender.send(mimeMessage);
-        } catch (Exception e) {
-            System.err.println("ERREUR D'ENVOI D'EMAIL : " + e.getMessage());
+        } catch (MessagingException e) {
+            throw new IllegalStateException("failed to send email");
         }
     }
 }

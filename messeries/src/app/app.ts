@@ -1,28 +1,49 @@
-import { Component, OnInit, signal } from '@angular/core';
-import { RouterLink, RouterOutlet, Router } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
+import { Component, effect, inject } from '@angular/core';
+import Keycloak, { KeycloakProfile } from 'keycloak-js';
+import {
+  KEYCLOAK_EVENT_SIGNAL,
+  KeycloakEventType,
+  typeEventArgs,
+  ReadyArgs,
+  HasRolesDirective
+} from 'keycloak-angular';
 import { AuthService } from './services/auth';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterLink, RouterOutlet],
+  standalone: true,
+  imports: [RouterOutlet, RouterLink, HasRolesDirective],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App implements OnInit {
-  protected readonly title = signal('messeries');
+export class AppComponent {
+  public profile?: KeycloakProfile;
+  authenticated = false;
+  keycloakStatus: string | undefined;
 
-  constructor(public authService: AuthService,
-              private router: Router) { }
+  private readonly keycloak = inject(Keycloak);
+  private readonly keycloakSignal = inject(KEYCLOAK_EVENT_SIGNAL);
+  public authService = inject(AuthService);
 
-  ngOnInit () {
-    this.authService.loadToken();
-    if (this.authService.getToken() == null ||
-        this.authService.isTokenExpired()) {
-      this.router.navigate(['/login']);
-    }
+  constructor() {
+    effect(() => {
+      const keycloakEvent = this.keycloakSignal();
+      this.keycloakStatus = keycloakEvent.type;
+      if (keycloakEvent.type === KeycloakEventType.Ready) {
+        this.authenticated = typeEventArgs<ReadyArgs>(keycloakEvent.args);
+      }
+      if (keycloakEvent.type === KeycloakEventType.AuthLogout) {
+        this.authenticated = false;
+      }
+    });
   }
 
-  onLogout() {
-    this.authService.logout();
+  login() {
+    this.keycloak.login();
+  }
+
+  logout() {
+    this.keycloak.logout();
   }
 }

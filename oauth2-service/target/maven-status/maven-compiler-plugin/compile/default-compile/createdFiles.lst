@@ -1,0 +1,3 @@
+com\nour\oauth2\Oauth2Application.class
+com\nour\oauth2\web\MyController.class
+com\nour\oauth2\security\SecurityConfig.class
